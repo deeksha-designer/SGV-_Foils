@@ -565,6 +565,11 @@
     footer.querySelector(".footer-links")?.insertAdjacentElement("afterend",clients);
   }
 
+  // Final brand pass: use the supplied LLP mark and show the requested company name.
+  document.querySelectorAll('img[src="SGV Foil Logo.png"]').forEach(image=>{image.src="SGV LLP Logo.png";image.alt="SGV Packk LLP"});
+  const companyWalker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(companyWalker.nextNode()) companyWalker.currentNode.nodeValue=companyWalker.currentNode.nodeValue.replace(/SGV Foils/gi,"SGV Packk LLP");
+  document.title=document.title.replace(/SGV Foils/gi,"SGV Packk LLP");
   const slides=[...document.querySelectorAll(".hero-slide")],dots=[...document.querySelectorAll(".dots button")];let slide=0,timer;
   const show=n=>{slide=(n+slides.length)%slides.length;slides.forEach((x,i)=>x.classList.toggle("is-active",i===slide));dots.forEach((x,i)=>x.classList.toggle("active",i===slide))};
   const restart=()=>{clearInterval(timer);timer=setInterval(()=>show(slide+1),6000)};document.querySelector("#heroPrev").onclick=()=>{show(slide-1);restart()};document.querySelector("#heroNext").onclick=()=>{show(slide+1);restart()};dots.forEach((x,i)=>x.onclick=()=>{show(i);restart()});let start=0;document.querySelector(".hero").addEventListener("touchstart",e=>start=e.changedTouches[0].clientX,{passive:true});document.querySelector(".hero").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>45)show(slide+(d<0?1:-1));restart()},{passive:true});restart();
